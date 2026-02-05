@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sanjana 💗</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffd6e8, #fff0f6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  padding: 20px;
+}
+
+.name {
+  font-size: 1.3rem;
+  color: #ff4d88;
+  margin-bottom: 5px;
+}
+
+h1 {
+  font-size: 1.8rem;
+  color: #d6336c;
+  animation: pop 1s ease-in-out infinite alternate;
+}
+
+@keyframes pop {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
+
+.buttons {
+  margin-top: 20px;
+  position: relative;
+  height: 120px;
+}
+
+button {
+  border: none;
+  border-radius: 14px;
+  padding: 12px 24px;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.yes {
+  background: #28a745;
+  color: white;
+}
+
+.no {
+  background: #ff4d4d;
+  color: white;
+  position: absolute;
+  left: 50%;
+  top: 60px;
+  transform: translateX(-50%);
+}
+
+.puppy {
+  font-size: 80px;
+  margin-top: 15px;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* floating hearts */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Background Music -->
+<audio id="bgMusic" autoplay loop>
+  <!-- Replace this with your OWN Tum Hi Ho mp3 file -->
+  <source src="tum-hi-ho.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <div class="name">For Sanjana 💗</div>
+  <h1>Will you be my Valentine? 💘</h1>
+
+  <div class="buttons">
+    <button class="yes" onclick="yesClick()">YES 💖</button>
+    <button class="no" onmouseover="runAway()">NO 😭</button>
+  </div>
+
+  <div class="puppy">🐶💗</div>
+</div>
+
+<script>
+function runAway() {
+  const noBtn = document.querySelector('.no');
+  const x = Math.random() * 250 - 125;
+  const y = Math.random() * 80;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+function yesClick() {
+  window.location.href = "yes.html";
+}
+
+// floating hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 400);
+
+// autoplay fix for mobile (starts on first tap)
+document.body.addEventListener('click', () => {
+  document.getElementById("bgMusic").play();
+}, { once: true });
+</script>
+
+</body>
+</html>
